@@ -1,0 +1,6 @@
+.env
+output/
+pdfs/
+__pycache__/
+*.pyc
+.venv/
