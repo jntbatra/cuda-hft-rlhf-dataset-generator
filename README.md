@@ -1,6 +1,9 @@
-# CUDA HFT RLHF Dataset Generator
+# RLHF Preference-Dataset Generator
 
-Generates RLHF preference datasets (chosen/rejected pairs) from CUDA HFT research papers for DPO fine-tuning.
+Turns a corpus of research-paper PDFs into an **RLHF / DPO preference dataset** (chosen/rejected pairs) for fine-tuning. Candidate answers are generated per chunk, scored by an **LLM-as-judge** (with position-bias mitigation), deduplicated with **MinHash LSH**, and written in HuggingFace TRL DPO format.
+
+> **Stack:** Python · OpenAI API · LLM-as-Judge · MinHash (datasketch) · async concurrency.
+> This is an **I/O-bound OpenAI-API pipeline — not GPU/CUDA code.** The sample corpus is CUDA/HFT research papers, but the pipeline is domain-agnostic (point it at any PDFs).
 
 ## Setup
 
